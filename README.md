@@ -1,4 +1,5 @@
-# Pondered Lib
+<p align="center"><img src="src/main/resources/pondered_lib.png" alt="Pondered Lib logo" width="200"></p>
+<h1 align="center">Pondered Lib</h1>
 
 A library for [Ponder](https://github.com/Creators-of-Create/Ponder) scenes with someone in them.
 
@@ -81,7 +82,7 @@ Blocks are written the way `/setblock` takes them, and ids without a namespace a
 
 ## Settings
 
-Not everyone wants to be in every scene, so players can choose where they appear. The setting is the same for all mods
+Not everyone wants to be in every scene, so players can ask to appear only where they are needed, or have Steve stand in. The setting is the same for all mods
 made with the library, and each of them gets the Config button for it in the mod list on its own. Your part is to check
 `Actor.everywhere()` before bringing in a player the scene could do without.
 
