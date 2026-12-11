@@ -1,0 +1,10 @@
+{
+  "pondered_lib.configuration.title": "Pondered Lib",
+  "pondered_lib.configuration.actors": "Your character in scenes",
+  "pondered_lib.configuration.actors.tooltip": "In every scene it can help in, only where a tool needs a holder, or never",
+  "pondered_lib.configuration.actors.everywhere": "Everywhere",
+  "pondered_lib.configuration.actors.where_needed": "Only where needed",
+  "pondered_lib.configuration.actors.never": "Never",
+  "pondered_lib.configuration.effects": "Sparks and fluids",
+  "pondered_lib.configuration.effects.tooltip": "Sparks on wires and fluids running through pipes"
+}

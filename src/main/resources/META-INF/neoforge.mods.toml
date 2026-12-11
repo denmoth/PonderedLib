@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/denmoth/PonderedLib/issues"
+
+[[mods]]
+modId = "pondered_lib"
+version = "${mod_version}"
+displayName = "Pondered Lib"
+displayURL = "https://github.com/denmoth/PonderedLib"
+logoFile = "pondered_lib.png"
+authors = "Denmoth"
+description = "Helps mods make better Ponder scenes: with the player in them, lightning, flowing fluids and falling items."
+
+[[mixins]]
+config = "pondered_lib.mixins.json"
+
+[[dependencies.pondered_lib]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.pondered_lib]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.pondered_lib]]
+modId = "ponder"
+type = "required"
+versionRange = "[1.0.82,)"
+ordering = "AFTER"
+side = "CLIENT"

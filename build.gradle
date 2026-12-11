@@ -1,0 +1,37 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = 'com.denmoth'
+base.archivesName = "pondered_lib-${minecraft_version}"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+repositories {
+    maven { url = 'https://maven.createmod.net' } // Ponder, Flywheel
+}
+
+neoForge { version = neoforge_version }
+
+dependencies { compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}" }
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    inputs.property 'mod_version', mod_version
+    filesMatching('META-INF/neoforge.mods.toml') { expand mod_version: mod_version }
+}
+
+jar { from 'LICENSE' }
+
+publishing {
+    publications { mod(MavenPublication) { from components.java } }
+    // the maven branch of this repository, checked out somewhere: gradlew publish -Pmaven=<folder>
+    repositories { maven { url = findProperty('maven') ?: layout.buildDirectory.dir('maven') } }
+}
