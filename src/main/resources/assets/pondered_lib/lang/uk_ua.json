@@ -1,10 +1,10 @@
 {
   "pondered_lib.configuration.title": "Pondered Lib",
-  "pondered_lib.configuration.actors": "Ваш персонаж у сценах",
-  "pondered_lib.configuration.actors.tooltip": "Скрізь, де він може допомогти, лише там, де без нього інструмент нікому тримати, або ніде",
-  "pondered_lib.configuration.actors.everywhere": "Скрізь",
-  "pondered_lib.configuration.actors.where_needed": "Лише де потрібен",
-  "pondered_lib.configuration.actors.never": "Ніде",
+  "pondered_lib.configuration.actors": "Хто з'являється у сценах",
+  "pondered_lib.configuration.actors.tooltip": "Ваш персонаж скрізь, де він може допомогти, лише там, де без нього не обійтися, або Стів замість нього",
+  "pondered_lib.configuration.actors.everywhere": "Ви, скрізь",
+  "pondered_lib.configuration.actors.where_needed": "Ви, лише де потрібно",
+  "pondered_lib.configuration.actors.steve": "Стів",
   "pondered_lib.configuration.effects": "Іскри та рідини",
   "pondered_lib.configuration.effects.tooltip": "Іскри на дротах і рідини, що біжать трубами"
 }

@@ -2,14 +2,12 @@ package com.denmoth.ponderedlib;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.core.Rotations;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -20,7 +18,7 @@ import java.util.function.Consumer;
 
 /** A creature that does what the scene tells it to. */
 public final class Actor {
-	private static final float WALK = .13f;
+	public static final float WALK = .13f;
 
 	private final SceneKit<?> k;
 	private final Vec3 start;
@@ -33,7 +31,7 @@ public final class Actor {
 	private Vec3 push;
 	private double ground;
 	private float facing, pitch;
-	private boolean dying, stiff, lowering;
+	private boolean dying, stiff, lowering, leaving;
 	private float[] arms;
 	private float armsShown, armsShownBefore;
 
@@ -46,7 +44,7 @@ public final class Actor {
 			arms = null;
 			armsShown = armsShownBefore = pitch = 0;
 			pace = 0;
-			dying = stiff = lowering = false;
+			dying = stiff = lowering = leaving = false;
 			facing = yaw;
 			body = species.apply(level, this);
 			body.moveTo(start.x, start.y, start.z, yaw, 0);
@@ -66,28 +64,14 @@ public final class Actor {
 		});
 	}
 
-	/** Whether the viewer's character may also show up where it only adds to the picture. */
+	/** Whether a player may also show up where they only add to the picture. */
 	public static boolean everywhere() {
-		return PonderedLib.ACTORS.get() == PonderedLib.Actors.EVERYWHERE;
+		return PonderedLib.ACTORS.get() != PonderedLib.Actors.WHERE_NEEDED;
 	}
 
-	/** The viewer's character, for scenes that need one. If it is turned off, its tools are seen on their own. */
+	/** The viewer's character or, if they prefer, Steve. */
 	public static Actor player(SceneKit<?> k, double x, double y, double z, float yaw) {
-		Vec3 at = new Vec3(x, y, z);
-		if (PonderedLib.ACTORS.get() != PonderedLib.Actors.NEVER)
-			return new Actor(k, at, yaw, PlayerActor::new);
-		return new Actor(k, at, yaw, (level, actor) -> {
-			ArmorStand stand = new ArmorStand(level, x, y, z) {
-				@Override
-				public void tick() {
-					actor.tick();
-				}
-			};
-			stand.setInvisible(true);
-			stand.setShowArms(true);
-			stand.setRightArmPose(new Rotations(-20, 0, 0));
-			return stand;
-		});
+		return new Actor(k, new Vec3(x, y, z), yaw, PlayerActor::new);
 	}
 
 	void tick() {
@@ -122,6 +106,8 @@ public final class Actor {
 			if (distance <= pace) {
 				goal = null;
 				pace = 0;
+				if (leaving)
+					body.discard();
 			} else {
 				if (left.horizontalDistance() > .01 && !stiff)
 					turn = (float) (Mth.atan2(left.z, left.x) * Mth.RAD_TO_DEG) - 90;
@@ -306,6 +292,11 @@ public final class Actor {
 			dying = true;
 			e.hurtTime = 10;
 		});
+	}
+
+	/** Walks off without waiting for it, and is gone on arrival. */
+	public Actor leave(double x, double y, double z) {
+		return go(x, y, z, WALK).then(e -> leaving = true);
 	}
 
 	public Actor leave() {

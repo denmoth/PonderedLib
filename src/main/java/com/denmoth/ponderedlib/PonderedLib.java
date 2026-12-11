@@ -21,13 +21,13 @@ public class PonderedLib {
 
 	private static final ModConfigSpec.Builder CONFIG = new ModConfigSpec.Builder();
 	public static final ModConfigSpec.EnumValue<Actors> ACTORS = CONFIG
-			.comment("Where your character appears: in every scene it can help in, only where a tool needs a holder, or never")
+			.comment("Who appears in scenes: your character wherever it can help, your character only where it has to, or Steve wherever he can help")
 			.defineEnum("actors", Actors.EVERYWHERE);
 	public static final ModConfigSpec.BooleanValue EFFECTS = CONFIG
 			.comment("Sparks on wires and fluids running through pipes").define("effects", true);
 
 	public enum Actors implements TranslatableEnum {
-		EVERYWHERE, WHERE_NEEDED, NEVER;
+		EVERYWHERE, WHERE_NEEDED, STEVE;
 
 		@Override
 		public Component getTranslatedName() {

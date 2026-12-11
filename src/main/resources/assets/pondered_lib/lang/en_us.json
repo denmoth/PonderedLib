@@ -1,10 +1,10 @@
 {
   "pondered_lib.configuration.title": "Pondered Lib",
-  "pondered_lib.configuration.actors": "Your character in scenes",
-  "pondered_lib.configuration.actors.tooltip": "In every scene it can help in, only where a tool needs a holder, or never",
-  "pondered_lib.configuration.actors.everywhere": "Everywhere",
-  "pondered_lib.configuration.actors.where_needed": "Only where needed",
-  "pondered_lib.configuration.actors.never": "Never",
+  "pondered_lib.configuration.actors": "Who appears in scenes",
+  "pondered_lib.configuration.actors.tooltip": "Your character wherever it can help, only where a scene makes no sense without it, or Steve instead",
+  "pondered_lib.configuration.actors.everywhere": "You, everywhere",
+  "pondered_lib.configuration.actors.where_needed": "You, only where needed",
+  "pondered_lib.configuration.actors.steve": "Steve",
   "pondered_lib.configuration.effects": "Sparks and fluids",
   "pondered_lib.configuration.effects.tooltip": "Sparks on wires and fluids running through pipes"
 }

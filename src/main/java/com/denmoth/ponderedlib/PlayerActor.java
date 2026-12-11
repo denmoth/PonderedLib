@@ -4,6 +4,7 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
@@ -14,8 +15,10 @@ import net.minecraft.world.scores.Team;
 
 import java.util.UUID;
 
-/** The viewer in person, so that tools are held the way they are in the game. */
+/** The viewer in person, or Steve instead, so that tools are held the way they are in the game. */
 public class PlayerActor extends RemotePlayer {
+	private static final PlayerSkin STEVE = new PlayerSkin(ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png"),
+			null, null, null, PlayerSkin.Model.WIDE, true);
 	private static final PlayerTeam NAMELESS = new PlayerTeam(new Scoreboard(), PonderedLib.ID);
 
 	static {
@@ -36,7 +39,7 @@ public class PlayerActor extends RemotePlayer {
 
 	@Override
 	public PlayerSkin getSkin() {
-		return Minecraft.getInstance().player.getSkin();
+		return PonderedLib.ACTORS.get() == PonderedLib.Actors.STEVE ? STEVE : Minecraft.getInstance().player.getSkin();
 	}
 
 	@Override
