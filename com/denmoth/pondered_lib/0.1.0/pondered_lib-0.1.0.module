@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.denmoth",
+    "module": "pondered_lib",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.2.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "pondered_lib-0.1.0.jar",
+          "url": "pondered_lib-0.1.0.jar",
+          "size": 62367,
+          "sha512": "b9c9a0c3365ea3ef1f7693c726d90b453000d3e11ec5cf47f0331beadaf0bb991c8883b5e3eca6cee98bb0a3ee01d3d6aeb21224076da6c0f2d2c8fdafd8efa7",
+          "sha256": "288ed67557cf0220821fca1d744d9e1edb941b5801381832792c227b3ad9317e",
+          "sha1": "acb4a3997f22bad4c0e3d3b975ac95adc304a79b",
+          "md5": "f6e569fbb353e0bbb071ba253e435871"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pondered_lib-0.1.0.jar",
+          "url": "pondered_lib-0.1.0.jar",
+          "size": 62367,
+          "sha512": "b9c9a0c3365ea3ef1f7693c726d90b453000d3e11ec5cf47f0331beadaf0bb991c8883b5e3eca6cee98bb0a3ee01d3d6aeb21224076da6c0f2d2c8fdafd8efa7",
+          "sha256": "288ed67557cf0220821fca1d744d9e1edb941b5801381832792c227b3ad9317e",
+          "sha1": "acb4a3997f22bad4c0e3d3b975ac95adc304a79b",
+          "md5": "f6e569fbb353e0bbb071ba253e435871"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pondered_lib-0.1.0-sources.jar",
+          "url": "pondered_lib-0.1.0-sources.jar",
+          "size": 41361,
+          "sha512": "487d564a2a51df66fce453c2c973de5a0654ad4234866c8c9d55bca4536458003c847e5b9f5e671c7c3ff46ad9465817639579a7eae2f36cbbc75e0c2f04ca29",
+          "sha256": "1f59bb176ae22655dc2a53ea272e51616b656f3a4e21f991cdbb5b38e734e796",
+          "sha1": "6f1c45e45f92a511822b9f6cb05b459c42da4176",
+          "md5": "edd25286dedcc7399f3f4e4194652e75"
+        }
+      ]
+    }
+  ]
+}
