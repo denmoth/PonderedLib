@@ -14,6 +14,8 @@ class ItemRide extends ItemEntity {
 	ItemRide(Level level, ItemStack stack, Vec3[] path) {
 		super(level, path[0].x, path[0].y, path[0].z, stack, 0, 0, 0);
 		this.path = path;
+		// or it would be seen flying in from the corner of the scene
+		setOldPosAndRot();
 	}
 
 	@Override
@@ -27,10 +29,14 @@ class ItemRide extends ItemEntity {
 		boolean falling = left.y < 0 && left.horizontalDistance() < .05;
 		fall = falling ? fall + .03 : 0;
 		double speed = falling ? fall : .07;
-		if (left.length() > speed)
-			left = left.normalize().scale(speed);
-		else
-			next++;
-		setPos(position().add(left));
+		Vec3 at = position();
+		// goes around corners without slowing down
+		while (next < path.length && path[next].distanceTo(at) <= speed) {
+			speed -= path[next].distanceTo(at);
+			at = path[next++];
+		}
+		if (next < path.length)
+			at = at.add(path[next].subtract(at).normalize().scale(speed));
+		setPos(at);
 	}
 }

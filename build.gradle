@@ -17,9 +17,34 @@ repositories {
     maven { url = 'https://maven.createmod.net' } // Ponder, Flywheel
 }
 
-neoForge { version = neoforge_version }
+sourceSets {
+    example {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+}
 
-dependencies { compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}" }
+neoForge {
+    version = neoforge_version
+    addModdingDependenciesTo(sourceSets.example)
+    mods {
+        pondered_lib { sourceSet sourceSets.main }
+        pondered_example { sourceSet sourceSets.example }
+    }
+    // the game with the example scenes: gradlew runClient
+    runs {
+        client {
+            client()
+            sourceSet = sourceSets.example
+            gameDirectory = file('run')
+        }
+    }
+}
+
+dependencies {
+    compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}"
+    exampleImplementation "net.createmod.ponder:ponder-neoforge:${ponder_version}"
+}
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 

@@ -2,6 +2,7 @@ package com.denmoth.ponderedlib.mixin;
 
 import com.denmoth.ponderedlib.PlayerActor;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,6 +16,6 @@ public class HumanoidModelMixin {
 	private void ponderedlib$pose(LivingEntity entity, float limbSwing, float limbSwingAmount, float age, float headYaw,
 								  float headPitch, CallbackInfo info) {
 		if (entity instanceof PlayerActor player)
-			player.actor.pose((HumanoidModel<?>) (Object) this);
+			player.actor.pose((HumanoidModel<?>) (Object) this, age - Mth.floor(age));
 	}
 }

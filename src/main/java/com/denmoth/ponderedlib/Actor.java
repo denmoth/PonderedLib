@@ -29,21 +29,24 @@ public final class Actor {
 	private LivingEntity body;
 	private Vec3 goal;
 	private double speed, pace;
+	/** In the air, or pushed around: how it moves, and the height it comes down to. */
+	private Vec3 push;
+	private double ground;
 	private float facing, pitch;
-	private boolean dying, stiff;
+	private boolean dying, stiff, lowering;
 	private float[] arms;
-	private float armsShown;
+	private float armsShown, armsShownBefore;
 
 	private Actor(SceneKit<?> k, Vec3 start, float yaw, BiFunction<Level, Actor, LivingEntity> species) {
 		this.k = k;
 		this.start = planned = start;
 		// the scene may be played again, so it starts over with a new one
 		k.s.world().createEntity(level -> {
-			goal = null;
+			goal = push = null;
 			arms = null;
-			armsShown = pitch = 0;
+			armsShown = armsShownBefore = pitch = 0;
 			pace = 0;
-			dying = stiff = false;
+			dying = stiff = lowering = false;
 			facing = yaw;
 			body = species.apply(level, this);
 			body.moveTo(start.x, start.y, start.z, yaw, 0);
@@ -90,7 +93,8 @@ public final class Actor {
 	void tick() {
 		body.yBodyRotO = body.yBodyRot;
 		body.yHeadRotO = body.yHeadRot;
-		body.xRotO = body.getXRot();
+		// capes swing by the difference to these
+		body.setOldPosAndRot();
 		body.hurtTime = Math.max(0, body.hurtTime - 1);
 		body.oAttackAnim = body.attackAnim;
 		if (body.swinging && ++body.swingTime > 6) {
@@ -100,9 +104,17 @@ public final class Actor {
 		body.attackAnim = body.swingTime / 6f;
 		if (dying && ++body.deathTime >= 20)
 			body.discard();
-		armsShown = Mth.approach(armsShown, arms == null ? 0 : 1, .15f);
+		armsShownBefore = armsShown;
+		armsShown = Mth.approach(armsShown, lowering || arms == null ? 0 : 1, .15f);
 		float turn = facing, stride = 0;
-		if (goal != null) {
+		if (push != null) {
+			body.setPos(body.position().add(push));
+			push = new Vec3(push.x * .8, push.y - .06, push.z * .8);
+			if (push.y < 0 && body.getY() <= ground) {
+				body.setPos(body.getX(), ground, body.getZ());
+				push = null;
+			}
+		} else if (goal != null) {
 			Vec3 left = goal.subtract(body.position());
 			double distance = left.length();
 			// sets off and comes to a halt gradually
@@ -119,24 +131,24 @@ public final class Actor {
 			stride = stiff ? 0 : (float) Math.min(1, left.horizontalDistance() * 4);
 		}
 		// the head leads, the body follows
-		body.setYHeadRot(Mth.approachDegrees(body.yHeadRot, turn, 24));
-		body.setYBodyRot(Mth.approachDegrees(body.yBodyRot, turn, 15));
-		body.yRotO = body.getYRot();
+		body.setYHeadRot(body.yHeadRot + Mth.clamp(Mth.wrapDegrees(turn - body.yHeadRot) * .4f, -24, 24));
+		body.setYBodyRot(body.yBodyRot + Mth.clamp(Mth.wrapDegrees(turn - body.yBodyRot) * .28f, -16, 16));
 		body.setYRot(body.yBodyRot);
-		body.setXRot(Mth.approach(body.getXRot(), pitch, 8));
+		body.setXRot(Mth.lerp(.3f, body.getXRot(), pitch));
 		body.walkAnimation.update(stride, .4f);
 	}
 
 	/** Called while its model is being posed. */
-	public void pose(HumanoidModel<?> model) {
-		if (arms == null || armsShown == 0)
+	public void pose(HumanoidModel<?> model, float partialTick) {
+		float shown = Mth.lerp(partialTick, armsShownBefore, armsShown);
+		if (arms == null || shown == 0)
 			return;
-		pose(model.rightArm, arms[0], arms[1]);
-		pose(model.leftArm, arms[2], arms[3]);
+		pose(model.rightArm, arms[0], arms[1], shown);
+		pose(model.leftArm, arms[2], arms[3], shown);
 	}
 
-	private void pose(ModelPart arm, float x, float z) {
-		float share = armsShown * armsShown * (3 - 2 * armsShown);
+	private void pose(ModelPart arm, float x, float z, float shown) {
+		float share = shown * shown * (3 - 2 * shown);
 		arm.xRot = Mth.lerp(share, arm.xRot, x * Mth.DEG_TO_RAD);
 		arm.yRot = Mth.lerp(share, arm.yRot, 0);
 		arm.zRot = Mth.lerp(share, arm.zRot, z * Mth.DEG_TO_RAD);
@@ -199,13 +211,14 @@ public final class Actor {
 	/** Holds its arms like this: how far forward and how far to the side, in degrees, right arm first. */
 	public Actor arms(float rightX, float rightZ, float leftX, float leftZ) {
 		return then(e -> {
+			lowering = false;
 			arms = new float[]{rightX, rightZ, leftX, leftZ};
 			armsShown = Math.min(armsShown, .3f);
 		});
 	}
 
 	public Actor relax() {
-		return then(e -> arms = null);
+		return then(e -> lowering = true);
 	}
 
 	public Actor hold(ItemStack item) {
@@ -244,6 +257,39 @@ public final class Actor {
 			e.swinging = true;
 			e.swingTime = 0;
 		});
+	}
+
+	private void push(Vec3 motion) {
+		if (push == null)
+			ground = body.getY();
+		push = motion;
+	}
+
+	public Actor jump() {
+		return then(e -> push(new Vec3(0, .33, 0)));
+	}
+
+	/** Jumps with its arms up and bobs up and down, as one does after a win. Takes about two and a half seconds. */
+	public Actor cheer() {
+		arms(-165, 15, -165, -15);
+		k.idle(5);
+		for (int i = 0; i < 3; i++) {
+			jump();
+			k.idle(12);
+		}
+		relax();
+		for (int i = 0; i < 2; i++) {
+			sneak(true);
+			k.idle(4);
+			sneak(false);
+			k.idle(4);
+		}
+		return this;
+	}
+
+	/** Throws it back from whoever has hit it. It goes on with what it was doing once it has landed. */
+	public Actor knockback(Actor from) {
+		return then(e -> push(e.position().subtract(from.feet()).multiply(1, 0, 1).normalize().scale(.24).add(0, .2, 0)));
 	}
 
 	public Actor hurt() {

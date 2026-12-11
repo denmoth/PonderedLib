@@ -23,6 +23,7 @@ public class PlayerActor extends RemotePlayer {
 	}
 
 	public final Actor actor;
+	private boolean caped;
 
 	PlayerActor(Level scene, Actor actor) {
 		super(Minecraft.getInstance().level, new GameProfile(UUID.randomUUID(), "Actor"));
@@ -62,8 +63,19 @@ public class PlayerActor extends RemotePlayer {
 		if (isFallFlying())
 			fallFlyTicks++;
 		actor.tick();
-		xCloak = xCloakO = getX();
-		yCloak = yCloakO = getY();
-		zCloak = zCloakO = getZ();
+		xCloakO = xCloak;
+		yCloakO = yCloak;
+		zCloakO = zCloak;
+		// the cape trails behind, except at the start
+		double pull = caped ? .25 : 1;
+		xCloak += (getX() - xCloak) * pull;
+		yCloak += (getY() - yCloak) * pull;
+		zCloak += (getZ() - zCloak) * pull;
+		if (!caped) {
+			xCloakO = xCloak;
+			yCloakO = yCloak;
+			zCloakO = zCloak;
+			caped = true;
+		}
 	}
 }

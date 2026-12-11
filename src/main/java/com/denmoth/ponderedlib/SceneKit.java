@@ -23,6 +23,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -264,20 +266,13 @@ public abstract class SceneKit<K extends SceneKit<K>> {
 		return fadeIn(0, glow);
 	}
 
-	/** A bolt of lightning. */
-	public K bolt(Supplier<Vec3> from, Supplier<Vec3> to) {
-		glow(9, (brush, time) -> {
-			RandomSource random = RandomSource.create((long) (time / 2) * 341873128712L);
-			Vec3 a = from.get(), b = to.get(), last = a;
-			double spread = a.distanceTo(b) * .18;
-			for (int i = 1; i <= 8; i++) {
-				Vec3 next = a.lerp(b, i / 8d);
-				if (i < 8)
-					next = next.add((random.nextDouble() - .5) * spread, (random.nextDouble() - .5) * spread, (random.nextDouble() - .5) * spread);
-				brush.line(last, next, .025, 0xffd8f0ff);
-				brush.line(last, next, .065, 0xb04058e0);
-				last = next;
-			}
+	/** A lightning bolt, the one thunderstorms bring. */
+	public K lightning(Vec3 at) {
+		s.world().createEntity(level -> {
+			LightningBolt bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
+			bolt.moveTo(at);
+			bolt.setVisualOnly(true);
+			return bolt;
 		});
 		return self();
 	}
@@ -291,8 +286,11 @@ public abstract class SceneKit<K extends SceneKit<K>> {
 		return self();
 	}
 
-	/** Fluid running through pipes along the given block columns (x, y, z triples). */
-	public Glow flow(int rgb, double... path) {
+	/**
+	 * Pulses running along the given block columns (x, y, z triples), as energy does in wires and fluids in pipes. To be seen
+	 * on a wire or a pipe, they have to be thicker than it is; the thickness goes from the middle.
+	 */
+	public Glow pulse(int rgb, double thickness, double... path) {
 		Vec3[] points = new Vec3[path.length / 3];
 		for (int i = 0; i < points.length; i++)
 			points[i] = new Vec3(path[3 * i] + .5, path[3 * i + 1] + .5, path[3 * i + 2] + .5);
@@ -305,14 +303,15 @@ public abstract class SceneKit<K extends SceneKit<K>> {
 				double length = a.distanceTo(b), run = time * .06;
 				for (double at = run % .8; at < before + length; at += .8)
 					if (at >= before && at <= run)
-						brush.box(a.add(way.scale(at - before)), thick(way.x), thick(way.y), thick(way.z), 0xe0000000 | rgb);
+						brush.box(a.add(way.scale(at - before)), reach(way.x, thickness), reach(way.y, thickness), reach(way.z, thickness), 0xe0000000 | rgb);
 				before += length;
 			}
 		});
 	}
 
-	private static double thick(double way) {
-		return Math.abs(way) > .5 ? .2 : .29;
+	/** How far a pulse reaches along an axis, being a bit shorter along its way. */
+	private static double reach(double way, double thickness) {
+		return Math.abs(way) > .5 ? thickness * .7 : thickness;
 	}
 
 	/** Fills a box with one kind of block, without showing it. */
@@ -350,6 +349,10 @@ public abstract class SceneKit<K extends SceneKit<K>> {
 	/** A dropped item that falls, bounces off blocks and lies around for a while. */
 	public K drop(String id, Vec3 at, Vec3 motion, int life) {
 		s.world().createEntity(level -> new ItemEntity(level, at.x, at.y, at.z, stackOf(id), motion.x, motion.y, motion.z) {
+			{
+				setOldPosAndRot();
+			}
+
 			@Override
 			public void tick() {
 				super.tick();
