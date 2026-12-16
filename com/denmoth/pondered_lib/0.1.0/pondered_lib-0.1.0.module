@@ -28,10 +28,10 @@
           "name": "pondered_lib-0.1.0.jar",
           "url": "pondered_lib-0.1.0.jar",
           "size": 42302,
-          "sha512": "eb6467cf73571277f54c9d91926f9ca95c27f0ecc8d2fcb60ff0072b4ab78a01ee538dbe035530a3a8d2cbfebb1ac40ccde417eef754be36bdcf60f9e1a7aef0",
-          "sha256": "0b7a1ebdc024bc6d0ea1efaae4256e94d2c528e54f2cfe2a5b33e16e62d18306",
-          "sha1": "c1574d07b405fd9f10cce702b43780a9acd59849",
-          "md5": "1384ce936b64d9f1ee9981015065d52d"
+          "sha512": "b8c75be576297c155253138b3e119cd66fdb18cf757c86379eec36e66e4396a7d0256ac36fcd8bb4fe9ad35444a5389d816ce6fea51302abaaff96336cf68a3f",
+          "sha256": "ac1e8c7701762b0f6d13cc4c3684c65a61872d5c582a13f3810f003e0937811c",
+          "sha1": "84cec375dfe58994f8866c743c2a8dc5eaa68500",
+          "md5": "8ecb4e382710a5decba6c0b7ed93088a"
         }
       ]
     },
@@ -49,10 +49,10 @@
           "name": "pondered_lib-0.1.0.jar",
           "url": "pondered_lib-0.1.0.jar",
           "size": 42302,
-          "sha512": "eb6467cf73571277f54c9d91926f9ca95c27f0ecc8d2fcb60ff0072b4ab78a01ee538dbe035530a3a8d2cbfebb1ac40ccde417eef754be36bdcf60f9e1a7aef0",
-          "sha256": "0b7a1ebdc024bc6d0ea1efaae4256e94d2c528e54f2cfe2a5b33e16e62d18306",
-          "sha1": "c1574d07b405fd9f10cce702b43780a9acd59849",
-          "md5": "1384ce936b64d9f1ee9981015065d52d"
+          "sha512": "b8c75be576297c155253138b3e119cd66fdb18cf757c86379eec36e66e4396a7d0256ac36fcd8bb4fe9ad35444a5389d816ce6fea51302abaaff96336cf68a3f",
+          "sha256": "ac1e8c7701762b0f6d13cc4c3684c65a61872d5c582a13f3810f003e0937811c",
+          "sha1": "84cec375dfe58994f8866c743c2a8dc5eaa68500",
+          "md5": "8ecb4e382710a5decba6c0b7ed93088a"
         }
       ]
     },
@@ -69,10 +69,10 @@
           "name": "pondered_lib-0.1.0-sources.jar",
           "url": "pondered_lib-0.1.0-sources.jar",
           "size": 21856,
-          "sha512": "31f6741c55eb83ba5243c2d1b650696f44a7e63f8634c11f51eb480f1ede0a8f75747a233b404fd99f4ededfd88bbfd2e947e6c6d5de4457c2fc86bdbab4bfbf",
-          "sha256": "086d6801720230b49e5e0fb4ca16458fa81fe3b77373d43ef1e8919b29152ce0",
-          "sha1": "30712d4eebebbabf2c0d82bd671553b6a676a3fe",
-          "md5": "8b8dcbc973eca20f1ae1c0b3672deaae"
+          "sha512": "26d313f05dea42c6311f7524e69581e34ceec2f2decc453761efc1be067065526487a6c1e6dddd2aee5914ee91d850d5d515c6e778e21cc73493d464de5dfc87",
+          "sha256": "2771cbbf10f8320a6a74cb2690d2ad79126fbb0389519911fc93e91cfe5261c2",
+          "sha1": "76dcd2edb6d8b5a59ac65a53d37f30c3205a21bb",
+          "md5": "a7c395d0183b21a5d96eab6671c37884"
         }
       ]
     }
