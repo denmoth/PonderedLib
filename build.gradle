@@ -42,8 +42,9 @@ neoForge {
 }
 
 dependencies {
-    compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}"
-    exampleImplementation "net.createmod.ponder:ponder-neoforge:${ponder_version}"
+    // the oldest Ponder this works with (Create 6.0.0 ships it); later ones are published under another name
+    compileOnly("net.createmod.ponder:Ponder-NeoForge-1.21.1:${ponder_version}") { exclude group: 'fuzs.forgeconfigapiport' } // its pom lists the Fabric config port
+    exampleImplementation("net.createmod.ponder:Ponder-NeoForge-1.21.1:${ponder_version}") { exclude group: 'fuzs.forgeconfigapiport' } // its pom lists the Fabric config port
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
