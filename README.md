@@ -5,13 +5,13 @@ A library for [Ponder](https://github.com/Creators-of-Create/Ponder) scenes with
 
 ![A player dresses up, fights off two zombies and celebrates](media/fighting.webp)
 
-The player you see is whoever is watching, skin, cape and all. They can walk, hold and wear things, mine, fight, block,
-glide, sneak and cheer. Monsters can come along too.
+The player in the scene has the skin and cape of whoever is watching. It can walk, hold and wear items, mine, fight,
+block, glide, sneak and cheer. Zombies and other mobs can be added too.
 
 ![A player mines through a wall](media/mining.webp)
 
-There are also things Ponder doesn't have by itself: items that really fall, lightning, pulses that run along wires and
-pipes, and a brush to paint your own effects with.
+It also adds effects Ponder doesn't have: items that fall with physics, lightning, pulses along wires and pipes. For
+anything else, `glow` lets you draw your own lines and boxes every frame.
 
 ![Lightning strikes a rod, energy runs to a lamp, water pours into a cauldron and items fly out of a chest](media/effects.webp)
 
@@ -82,9 +82,9 @@ Blocks are written the way `/setblock` takes them, and ids without a namespace a
 
 ## Settings
 
-Not everyone wants to be in every scene, so players can ask to appear only where they are needed, or have Steve stand in. The setting is the same for all mods
-made with the library, and each of them gets the Config button for it in the mod list on its own. Your part is to check
-`Actor.everywhere()` before bringing in a player the scene could do without.
+Players can choose to appear only in scenes that need a player, or to be replaced by Steve. The setting is shared by all
+mods made with the library, and each of them gets a Config button for it in the mod list. Check `Actor.everywhere()`
+before adding a player to a scene that works without one.
 
 ## Made with it
 
