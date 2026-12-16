@@ -5,7 +5,7 @@ A library for [Ponder](https://github.com/Creators-of-Create/Ponder) scenes with
 
 ![A player dresses up, fights off two zombies and celebrates](media/fighting.webp)
 
-The player in the scene has the skin and cape of whoever is watching. It can walk, hold and wear items, mine, fight,
+The player in the scene has the skin and cape of whoever is watching. They can walk, hold and wear items, mine, fight,
 block, glide, sneak and cheer. Zombies and other mobs can be added too.
 
 ![A player mines through a wall](media/mining.webp)
