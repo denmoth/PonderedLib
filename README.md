@@ -18,8 +18,8 @@ block, glide, sneak and cheer. Zombies and other mobs can be added too.
 
 ![A player mines through a wall](media/mining.webp)
 
-It also adds effects Ponder doesn't have: items that fall with physics, lightning, pulses along wires and pipes. For
-anything else, `glow` lets you draw your own lines and boxes every frame.
+It also adds effects Ponder doesn't have: items that fall with physics, lightning, pulses along wires and pipes,
+and `glow` for drawing your own lines and boxes every frame.
 
 ![Lightning strikes a rod, energy runs to a lamp, water pours into a cauldron and items fly out of a chest](media/effects.webp)
 
@@ -85,7 +85,7 @@ static void lever(SceneBuilder s, SceneBuildingUtil u) {
 ```
 
 Blocks are written the way `/setblock` takes them, and ids without a namespace are your mod's. The rest is in
-[SceneKit](src/main/java/com/denmoth/ponderedlib/SceneKit.java) (blocks, texts, effects) and
+[SceneKit](src/main/java/com/denmoth/ponderedlib/SceneKit.java) (blocks, texts, outlines and effects) and
 [Actor](src/main/java/com/denmoth/ponderedlib/Actor.java) (players and monsters), one short method each.
 
 ## Settings
