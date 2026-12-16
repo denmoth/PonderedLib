@@ -1,6 +1,14 @@
 <p align="center"><img src="src/main/resources/pondered_lib.png" alt="Pondered Lib logo" width="200"></p>
 <h1 align="center">Pondered Lib</h1>
 
+<div align="center">
+    <a href="https://modrinth.com/mod/pondered-lib"><img alt="modrinth" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy-minimal/available/modrinth_vector.svg"></a>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/pondered-lib"><img alt="curseforge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy-minimal/available/curseforge_vector.svg"></a>
+    <a href="https://github.com/denmoth/PonderedLib"><img alt="github" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy-minimal/available/github_vector.svg"></a>
+    <a href="https://discord.gg/BCXqNfPnSh"><img alt="discord" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy-minimal/social/discord-plural_vector.svg"></a>
+    <a href="https://ko-fi.com/denmoth"><img alt="ko-fi" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy-minimal/donate/kofi-singular_vector.svg"></a>
+</div>
+
 A library for [Ponder](https://github.com/Creators-of-Create/Ponder) scenes with someone in them.
 
 ![A player dresses up, fights off two zombies and celebrates](media/fighting.webp)
@@ -89,6 +97,10 @@ before adding a player to a scene that works without one.
 ## Made with it
 
 - [Immersive Engineering: Pondered](https://github.com/denmoth/IE-Pondered)
+
+## Languages
+
+Listed in [LANGUAGES.md](LANGUAGES.md).
 
 ## License
 
